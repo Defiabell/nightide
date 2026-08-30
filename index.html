@@ -642,5 +642,28 @@
       <div id="hud"></div>
     </div>
     <div id="rotate-hint"></div>
+    <!--
+      Cloudflare Web Analytics。
+
+      站点 token 属于 hostname `defiabell.github.io`（Web Analytics 是按
+      hostname 建站点的），本站在 /nightide/ 路径下，与博客同宿主，所以复用
+      同一个 token，在面板里按路径筛就能看到本游戏。
+
+      按 hostname 守卫的原因：同一份 index.html 还会被打进 itch.io 离线包和
+      微信小游戏包，那两个包是下载到本地跑的，不该夹带任何统计脚本；换宿主后
+      上报也只会污染 defiabell.github.io 这个站点的数据。
+    -->
+    <script>
+      if (location.hostname === 'defiabell.github.io') {
+        var cfBeacon = document.createElement('script');
+        cfBeacon.defer = true;
+        cfBeacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        cfBeacon.setAttribute(
+          'data-cf-beacon',
+          '{"token": "8d41dc5a3b914b84b2283e936dc8f6fb"}'
+        );
+        document.head.appendChild(cfBeacon);
+      }
+    </script>
   </body>
 </html>
