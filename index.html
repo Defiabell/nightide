@@ -630,6 +630,42 @@
       #nightide-history-panel .history-difficulty-none { color: #6b7396; }
       #nightide-history-panel .history-delta { text-align: right; }
       #nightide-history-panel .history-badges { color: #ffd76e; font-size: 11px; text-align: right; }
+
+      /* 矮视口（手机横屏 760×390、竖屏 390×664 一类）的版式修正，桌面 900 高以上不命中。
+         ① 帮助卡：toast 版 `max-height: 46vh` 在矮屏下比内容矮得多（横屏只剩 ~215px），卡片变成
+            内部滚动框，「开始游戏」按钮和后两步都藏在框外、没有任何可滚提示——玩家只能点 ✕。
+            放宽到整个视口高度，内容多高就多高。
+         ② 横屏再矮一档（≤500px）时单列四步怎么都放不下：步骤改两列、图标和间距缩小，整张卡
+            一屏放全；blocking 版（☰ 菜单重看）同样受益。
+         ③ 右栏 #hud 的自然高度 678px，比棋盘列（513px）高，横屏按宽度缩放后被 maxHeight 截在
+            607px，最下面「防御」那排卡片被视口底边切掉一半。只收间距和内边距（卡片本身尺寸不动，
+            点按目标不变小），省出 ~80px 让开局的全部卡片排得下；后续升级加卡仍走 #hud 自己的滚动。 */
+      @media (max-height: 760px) {
+        /* content-box：减去容器 16px×2 留白和卡片自身 18px×2 内边距＋2px 边框 */
+        #help-overlay.help-overlay-toast .help-panel { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); }
+        /* 兜底：内容仍高过视口时（雾夜 5 步＋英文），按钮吸在卡片底边，滚不滚都点得到 */
+        #help-overlay .help-go-btn { position: sticky; bottom: 0; box-shadow: 0 -6px 12px #17123a; }
+      }
+      @media (max-height: 500px) {
+        #help-overlay.help-overlay-toast { padding: 10px; }
+        #help-overlay .help-panel,
+        #help-overlay.help-overlay-toast .help-panel { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; align-content: start; box-sizing: border-box; width: min(94vw, 620px); padding: 12px 16px; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+        #help-overlay .help-title { grid-column: 1 / -1; margin-bottom: 8px; font-size: 15px; }
+        #help-overlay .help-step { margin-bottom: 8px; gap: 10px; }
+        #help-overlay .help-step-body { line-height: 1.5; }
+        #help-overlay .help-step img { width: 30px; height: 30px; }
+        #help-overlay .help-go-btn { grid-column: 1 / -1; margin-top: 4px; }
+        /* 步数为奇数（雾夜 5 步：标题是第 1 个子元素，末步落在偶数位）时，按钮放进末行右侧空格，省一行 */
+        #help-overlay .help-step:nth-child(even) + .help-go-btn { grid-column: auto; align-self: center; margin: 0 auto 8px; }
+
+        #hud { gap: 5px; }
+        #hud .hud-stats { gap: 2px; padding: 5px 8px; }
+        #hud .rally-pick-btn { padding: 6px 8px; }
+        #hud .abilities-row { gap: 4px; }
+        #hud .cards-row { gap: 4px; }
+        #hud .card-cat { gap: 3px; }
+        #hud .card-cat-header { margin-top: 0; }
+      }
     </style>
     <script type="module" crossorigin src="./assets/index-WOKy_BIP.js"></script>
   </head>
