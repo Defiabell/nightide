@@ -6,7 +6,61 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
     />
-    <title>夜潮 Nightide</title>
+    <title>夜潮 Nightide — 对称自动战争网页游戏</title>
+    <meta name="description" content="夜潮 Nightide 是一款单机网页游戏：你和对手用同一套规则自动作战，你负责升级轮抽、摆建筑、经营金木矿。三个阵营、三种模式，单局约 3 到 8 分钟，打开浏览器就能玩。" />
+    <link rel="canonical" href="https://defiabell.github.io/nightide/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="夜潮 Nightide" />
+    <meta property="og:title" content="夜潮 Nightide — 对称自动战争网页游戏" />
+    <meta property="og:description" content="对称自动战争加局内轮抽的单机网页游戏，三个阵营，单局 3 到 8 分钟，浏览器直接玩。" />
+    <meta property="og:url" content="https://defiabell.github.io/nightide/" />
+    <meta property="og:image" content="https://defiabell.github.io/nightide/docs/screenshot.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://defiabell.github.io/nightide/docs/screenshot.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://defiabell.github.io/nightide/#website",
+            "name": "夜潮 Nightide",
+            "url": "https://defiabell.github.io/nightide/",
+            "inLanguage": ["zh-CN", "en"],
+            "author": { "@id": "https://defiabell.com/#person" },
+            "publisher": { "@id": "https://defiabell.com/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://defiabell.com/#person",
+            "name": "Jinkun Sun",
+            "alternateName": "Defiabell",
+            "url": "https://defiabell.com/",
+            "sameAs": ["https://github.com/Defiabell", "https://defiabell.github.io/", "https://defiabell.pages.dev/"]
+          },
+          {
+            "@type": "VideoGame",
+            "@id": "https://defiabell.github.io/nightide/#game",
+            "name": "夜潮 Nightide",
+            "alternateName": "Nightide",
+            "url": "https://defiabell.github.io/nightide/",
+            "description": "A symmetric auto-battler with draft-based building that runs in the browser. Three factions, three modes, a match takes 3 to 8 minutes.",
+            "image": "https://defiabell.github.io/nightide/docs/screenshot.png",
+            "genre": ["Strategy", "Auto-battler"],
+            "gamePlatform": "Web browser",
+            "playMode": "SinglePlayer",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "inLanguage": ["zh-CN", "en"],
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+            "sameAs": "https://defiabell.itch.io/nightide",
+            "isPartOf": { "@id": "https://defiabell.github.io/nightide/#website" },
+            "author": { "@id": "https://defiabell.com/#person" }
+          }
+        ]
+      }
+    </script>
     <link rel="icon" href="data:," />
     <style>
       /* Mobile web (响应式适配): fill the viewport and clip; `#app` is center-pinned and scaled to
@@ -14,6 +68,15 @@
          right HUD) shrinks to fit any screen rather than reflowing — 宽横板 28×15 在竖屏会很小，
          所以 landscape 体验最佳（见 #rotate-hint 提示）。 */
       html, body { margin: 0; height: 100%; overflow: hidden; }
+      #about-nightide { position: fixed; left: 8px; bottom: 8px; z-index: 5; max-width: min(460px, calc(100vw - 16px)); font-size: 13px; line-height: 1.7; }
+      #about-nightide > summary { display: inline-block; cursor: pointer; padding: 3px 9px; color: #8d93ad; background: rgba(6, 7, 15, 0.7); border: 1px solid #2a2d45; border-radius: 6px; list-style: none; }
+      #about-nightide > summary::-webkit-details-marker { display: none; }
+      #about-nightide[open] > summary { color: #cfd4ea; }
+      #about-nightide .about-body { margin-top: 6px; padding: 10px 14px; max-height: 60vh; overflow-y: auto; background: rgba(12, 14, 30, 0.96); border: 1px solid #2a2d45; border-radius: 8px; color: #cfd4ea; }
+      #about-nightide h1 { font-size: 17px; margin: 0 0 6px; }
+      #about-nightide h2 { font-size: 14px; margin: 12px 0 2px; }
+      #about-nightide p { margin: 4px 0; }
+      #about-nightide a { color: #9dbdff; }
       body { background: #06070f; color: #cfd4ea; font-family: system-ui, sans-serif; }
       /* position:fixed + translate-center means CSS `scale()` on #app stays visually centered
          regardless of its (un-scaled) layout box, so no scrollbars/overflow from the transform. */
@@ -678,6 +741,17 @@
       <div id="hud"></div>
     </div>
     <div id="rotate-hint"></div>
+    <details id="about-nightide">
+      <summary>关于 · About</summary>
+      <div class="about-body">
+        <h1>夜潮 Nightide</h1>
+        <p>夜潮是一款单机网页游戏，对称自动战争加局内轮抽。你和对手用同一套规则、同一张地图、同一批卡牌，单位自己打，你负责战略层：每次升级从三张卡里选一个解锁建筑，把建筑摆好，经营金、木、矿三种资源，在合适的时候给部队下集结、进攻或防守的指令。</p>
+        <h2>怎么玩</h2>
+        <p>不用下载也不用注册，打开页面选个阵营就能开局，单局大约 3 到 8 分钟，桌面浏览器体验最好，手机横屏也能玩。可选发条匠、荆棘女巫和亡灵三个阵营，敌方阵营每局随机。模式有经典对战、雾夜对战（带战争迷雾）和防守模式，另有全球同一颗种子的每日挑战。难度分三档，最高一档的 AI 会记住你上一局的打法。赢下一局后可以生成战报卡，或者把整局回放用链接分享出去。</p>
+        <h2>English</h2>
+        <p>Nightide is a symmetric auto-battler with draft-based building that runs in your browser. Pick a faction, draft a new building at every level-up, run the economy and bring down the other side's lighthouse. No download or account, a match takes 3 to 8 minutes. The source is private; this site only serves the build. <a href="https://defiabell.itch.io/nightide">itch.io page</a> · <a href="https://github.com/Defiabell/nightide">GitHub</a></p>
+      </div>
+    </details>
     <!--
       Cloudflare Web Analytics。
 
